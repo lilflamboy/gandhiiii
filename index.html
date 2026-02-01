@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      margin-top: 50px;
+      text-shadow: 2px 2px 5px #ff69b4;
+      animation: bounce 2s infinite;
+    }
+
+    h2 {
+      color: #fff;
+      margin-top: 20px;
+      font-size: 1.5em;
+      text-shadow: 1px 1px 3px #ff69b4;
+    }
+
+    .cake {
+      font-size: 100px;
+      margin: 20px;
+      animation: wiggle 1s infinite;
+    }
+
+    .btn {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      background: #ff1493;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      75% { transform: rotate(-5deg); }
+    }
+
+    /* Floating balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 80px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #ff69b4, #ff1493);
+      border-radius: 50%;
+      animation: float 10s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday, Bestie! 🎂</h1>
+  <h2>May your day be as fabulous as you are 💖</h2>
+  <div class="cake">🍰</div>
+  <button class="btn" onclick="showMessage()">Click for Surprise 🎁</button>
+
+  <script>
+    function showMessage() {
+      alert("🎉 Surprise! You’re officially older but still fabulous 😜💖");
+    }
+
+    // Generate random balloons
+    for (let i = 0; i < 15; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.background = `radial-gradient(circle at 30% 30%, hsl(${Math.random()*360}, 80%, 70%), hsl(${Math.random()*360}, 80%, 50%))`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+    }
+  </script>
+</body>
+</html>
